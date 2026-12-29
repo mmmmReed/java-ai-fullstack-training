@@ -1,0 +1,22 @@
+# Maven build output
+**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# IDE & local machine-specific paths (不同电脑的 JDK/Maven 路径不同，不提交)
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

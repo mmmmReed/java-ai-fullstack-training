@@ -1,0 +1,59 @@
+# S6 基础设施编排：一键拉起 MySQL 8 + Redis 7（S6 ~ S20 全程复用！）
+#
+# 任务 1：请补全下面 4 处 TODO（每项都在 s06-guide.md 里逐行讲透了）
+# 改完后在本目录（infra）运行：docker compose up -d
+# 验证状态运行：docker compose ps
+
+services:
+  mysql:
+    # 使用国内镜像加速拉取官方 MySQL 8.0（等同于 mysql:8.0）
+    image: docker.m.daocloud.io/library/mysql:8.0
+    container_name: ai-coach-mysql
+    restart: unless-stopped
+    # TODO 1-1: 配置端口映射，将宿主机 3306 映射到容器 3306（格式：- "3306:3306"）
+    ports:
+      - "3306:3306"
+    # TODO 1-2: 配置环境变量：
+    #   MYSQL_ROOT_PASSWORD: 设为 123456
+    #   MYSQL_DATABASE: 设为 ai_coach（启动时自动创建这个数据库）
+    #   TZ: 设为 Asia/Shanghai（保证数据库时间为北京时间）
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: "ai_coach"
+      TZ: "Asia/Shanghai"
+    # 强制默认字符集为 utf8mb4（支持完整 Unicode 和 Emoji）
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    # TODO 1-3: 挂载命名数据卷 mysql_data 到容器内 MySQL 数据目录 /var/lib/mysql
+    # （格式：- mysql_data:/var/lib/mysql）
+    volumes:
+      - "mysql_data:/var/lib/mysql"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    # 使用国内镜像加速拉取官方 Redis 7（等同于 redis:7-alpine）
+    image: docker.m.daocloud.io/library/redis:7-alpine
+    container_name: ai-coach-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    # TODO 1-4: 用 command 启动 redis-server，要求：
+    #   1) 开启 AOF 持久化：--appendonly yes
+    #   2) 设置连接密码为 123456：--requirepass 123456
+    # 提示：command: redis-server --appendonly yes --requirepass 123456
+    command: "redis-server --appendonly yes --requirepass 123456"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "123456", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+# 声明顶部持久化命名卷（Docker 会把数据安全保存在宿主机，删容器数据也不会丢）
+volumes:
+  mysql_data:
+  redis_data:
