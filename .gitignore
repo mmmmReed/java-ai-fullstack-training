@@ -16,6 +16,10 @@ release.properties
 .project
 .settings/
 
+# Frontend build & dependencies
+**/node_modules/
+**/dist/
+
 # OS & logs
 .DS_Store
 Thumbs.db

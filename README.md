@@ -11,6 +11,7 @@
 - `s03-stream-optional/`：S3 Lambda、Stream API、Optional 与泛型（5 道 JUnit 单测）
 - `s04-boot-architecture/`：S4 Spring Boot 三层架构、IoC/DI 与 `@Valid` 校验（6 道 MockMvc 测试）
 - `s05-prompt-crud/`：S5 第 1 周里程碑 —— `Result<T>`、全局异常处理、OpenAPI 与完整 Prompt CRUD（9 道测试）
+- `frontend-workbench/`：Vue 3 + TS + Vite 全栈联调工作台（对接 `localhost:8080`，自带实时 HTTP 监视器，持续演进至 AI 聊天/RAG 知识库）
 
 ## 家里电脑快速复原环境（3 步）
 
